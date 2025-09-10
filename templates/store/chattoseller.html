@@ -1,0 +1,107 @@
+{% include 'store/publicheader-store.html' %}
+
+<style>
+    .chat-container {
+        width: 100%;
+        max-width: 800px;
+        height: 500px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .messages {
+        padding: 20px;
+        overflow-y: auto;
+        flex-grow: 1;
+    }
+
+    .message {
+        max-width: 70%;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        border-radius: 20px;
+        word-wrap: break-word;
+        font-size: 15px;
+    }
+
+    .incoming {
+        background-color: #fff;
+        align-self: flex-start;
+        border: 1px solid #ccc;
+    }
+
+    .outgoing {
+        background-color: #dcf8c6;
+        align-self: flex-end;
+    }
+
+    .sender-name {
+        font-weight: bold;
+        margin-bottom: 5px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    .chat-input {
+        border-top: 1px solid #ccc;
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+        background-color: #fff;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+
+    .chat-input textarea {
+        width: 100%;
+        height: 60px;
+        resize: none;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .chat-input input[type="submit"] {
+        white-space: nowrap;
+        height: 60px;
+    }
+
+</style>
+
+<center>
+    <h1 class="card-title text-center">Chat with Seller</h1>
+</center>
+
+<form method="POST">
+    <div class="chat-container">
+        <!-- Messages area -->
+        <div class="messages">
+            {% for i in cl %}
+                <!-- Incoming messages -->
+                <div class="message incoming">
+                    <div class="sender-name">{{ i.sender_id.uname }}</div>
+                    {{ i.chat }}
+                </div>
+            {% endfor %}
+
+            {% for i in cr %}
+                <!-- Outgoing messages -->
+                <div class="message outgoing">
+                    {{ i.chat }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Input area -->
+        <div class="chat-input">
+            <textarea name="chat" required placeholder="Type your message..."></textarea>
+            <input type="submit" name="submit" class="btn btn-success" value="Send">
+        </div>
+    </div>
+</form>
+
+{% include 'footer.html' %}

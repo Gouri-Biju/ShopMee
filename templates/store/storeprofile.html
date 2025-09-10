@@ -1,0 +1,64 @@
+{% include 'store/publicheader-store.html' %}
+
+<style>
+    .profile-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .profile-container h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .profile-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .profile-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #e0e0e0;
+        color: #444;
+    }
+
+    .profile-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .profile-table td::before {
+        font-weight: bold;
+        margin-right: 8px;
+        color: #222;
+    }
+
+    @media (max-width: 600px) {
+        .profile-table td {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="profile-container">
+                        <h1 class="card-title text-center">Profile</h1>
+
+    <h1></h1>
+    <table class="profile-table">
+        <tr><td><strong>Name:</strong> {{ sp.name }}</td></tr>
+        <tr><td><strong>Place:</strong> {{ sp.place }}</td></tr>
+        <tr><td><strong>Phone:</strong> {{ sp.phone }}</td></tr>
+        <tr><td><strong>Email:</strong> {{ sp.email }}</td></tr>
+        <tr><td><strong>Username:</strong> {{ sp.login_id.uname }}</td></tr>
+        <tr><td><strong>Shop Name:</strong> {{ sp.seller_id.shop_name }}</td></tr>
+    </table>
+</div>
+
+{% include 'footer.html' %}

@@ -1,0 +1,32 @@
+{% include 'deliveryboy/publicheader-delivery.html' %}
+      <h1 class="card-title text-center">Pickedup Orders</h1>  
+<table class="table">
+    <tr>
+
+    <tr>
+        <th colspan="2">Customer Name</th>
+        <th colspan="3">Delivery Address</th>
+        <th rowspan="2">Phone Number</th>
+        <th rowspan="2">Delivered</th>
+    <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>House Name</th>
+        <th>Place</th>
+        <th>Pincode</th>
+    </tr>
+    {%for i in sd%}
+    <tr>
+        <td>{{i.ordermaster_id.user_id.fname}}</td>
+        <td>{{i.ordermaster_id.user_id.lname}}</td>
+                <td>{{i.ordermaster_id.user_id.hname}}</td>
+<td>{{i.ordermaster_id.user_id.place}}</td>
+        <td>{{i.ordermaster_id.user_id.pincode}}</td>
+        
+        <td>{{i.ordermaster_id.user_id.phone}}</td>
+        <td><a href="dbdelivered/{{i.id}}">Delivered</a></td>
+
+    </tr>
+    {%endfor%}
+</table>
+{% include 'footer.html' %}

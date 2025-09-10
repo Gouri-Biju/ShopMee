@@ -1,0 +1,28 @@
+{% include 'publicheader-admin.html' %}
+
+<center>
+    <h1>customer</h1>
+    <table class="table table-bordered table-striped">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>House Name</th>
+            <th>Pincode</th>
+            <th>Phone Number</th>
+            <th>Place</th>
+            <th>Email</th>
+        </tr>
+        {%for i in c%}
+        <tr>
+            <td>{{i.fname}}</td>
+            <td>{{i.lname}}</td>
+            <td>{{i.hname}}</td>
+            <td>{{i.pincode}}</td>
+            <td>{{i.phone}}</td>
+            <td>{{i.place}}</td>
+            <td>{{i.email}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+</center>
+{% include 'footer.html' %}

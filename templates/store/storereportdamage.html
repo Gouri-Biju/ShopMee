@@ -1,0 +1,34 @@
+{% include 'store/publicheader-store.html' %}
+                    <h1 class="card-title text-center">Report Damage</h1>
+
+<form method="POST">
+    <table>
+        <tr>
+            <td><label for="pid">Select Product</label></td>
+        <td><select name="pid" id="">
+            {%for i in p%}
+            <option value="{{i.id}}">{{i.pname}}</option>
+            {%endfor%}
+        </select></td>
+        </tr>
+        <tr>
+            <td>
+                <input required type="submit" name="submit" value="Report" id="">
+            </td>
+        </tr>
+    </table>
+</form>
+                    <h1 class="card-title text-center">History</h1>
+<table>
+    <tr>
+        <th>Product Name</th>
+        <th>Date & Time of Last Response</th>
+        <th>Status</th>
+    </tr>
+    {%for i in d%}
+    <td>{{i.product_id.pname}}</td>
+    <td>{{i.date_time}}</td>
+    <td>{{i.status}}</td>
+    {%endfor%}
+</table>
+{% include 'footer.html' %}

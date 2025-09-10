@@ -1,0 +1,26 @@
+{% include 'publicheader-admin.html' %}
+
+<center>
+    <h1>Products</h1>
+<table class="table" style="width:100%">
+        <tr>
+            <th>Product Name</th>
+            <th>Image</th>
+            <th>Details</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Seller</th>
+        </tr>
+        {%for i in p%}
+        <tr>
+            <td>{{i.pname}}</td>
+            <td><img src="/static/media/{{i.image}}" alt="/static/media/{{i.image}}" height="150px"></td>
+            <td>{{i.details}}</td>
+            <td>{{i.price}}</td>
+            <td>{{i.category_id.category_name}}</td>
+            <td>{{i.seller_id.shop_name}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+</center>
+{% include 'footer.html' %}

@@ -1,0 +1,96 @@
+{% include 'store/publicheader-store.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Store Report</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        table, th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        /* Print styles */
+        @media print {
+            button, form {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+                    <h1 class="card-title text-center">Store Report</h1>
+
+<form method="POST">
+    <table>
+        <tr>
+            <td><label for="month">Choose a month:</label></td>
+            <td>
+                <select name="month" required>
+                    <option value="">--Select Month--</option>
+                    {% for month_val, month_name in months %}
+                        <option value="{{ month_val }}" {% if month_val == request.POST.month %}selected{% endif %}>{{ month_name }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+            <td><label for="year">Year:</label></td>
+            <td>
+                <select name="year" required>
+                    <option value="">--Select Year--</option>
+                    {% for y in years %}
+                        <option value="{{ y }}" {% if y|stringformat:"s" == request.POST.year %}selected{% endif %}>{{ y }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+            <td>
+                <button type="submit" name="submit">Submit</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+{% if o %}
+                        <h1 class="card-title text-center">Orders Found</h1>
+
+    <!-- Print button -->
+    <button onclick="window.print()">🖨️ Print Report</button>
+    <table>
+        <tr>
+            <th>Date & Time</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total Amount</th>
+        </tr>
+        {% for i in o %}
+            <tr>
+                <td>{{ i.ordermaster_id.date_time }}</td>
+                <td>{{i.product_id.pname}}</td>
+                <td>{{i.product_id.category_id.category_name}}</td>
+                <td>{{i.product_id.price}}</td>
+                <td>{{i.quantity}}</td>
+                <td>{{i.ordermaster_id.total}}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    {% if request.method == "POST" %}
+        <p>No orders found for the selected month and year.</p>
+    {% endif %}
+{% endif %}
+</body>
+</html>
+{% include 'footer.html' %}

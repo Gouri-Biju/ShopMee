@@ -1,0 +1,84 @@
+{% include 'user/publicheader-user.html'%}
+
+<center>
+    <table border="1" style="border-collapse:collapse; width:100%">
+        <tr>
+            <th>Name</th>
+            <th>Place</th>
+            <th>Phone Number</th>
+            <th>Email</th>
+            <th>Seller Name</th>
+        </tr>
+        {%for i in s%}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.place}}</td>
+            <td>{{i.phone}}</td>
+            <td>{{i.email}}</td>
+            <td>{{i.seller_id.login_id.uname}}</td>
+            <td><a href="shopeproducts/{{i.id}}">View Products</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    <h1>Products</h1>
+    <form method="POST">
+        <tr>
+            <td><label for="cat">Category</label></td>
+            <td>
+                <select name="cat" id="">
+                    {%for i in c%}
+                    <option value="{{i.id}}">{{i.category_name}}</option>
+                    {%endfor%}
+                </select>
+            </td>
+            <td><input required type="submit" name="submit" id=""></td>
+        </tr>
+    </form>
+    {%if fp%}
+    <table border="1" style="border-collapse:collapse; width:100%">
+        <tr>
+            <th>Product Name</th>
+            <th>Image</th>
+            <th>Details</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Seller</th>
+        </tr>
+        {%for i in fp%}
+        <tr>
+            <td>{{i.pname}}</td>
+            <td><img src="/static/media/{{i.image}}" alt="" height="150px"></td>
+            <td>{{i.details}}</td>
+            <td>{{i.price}}</td>
+            <td>{{i.category_id.category_name}}</td>
+            <td>{{i.seller_id.shop_name}}</td>
+            <td><a href="addtocart/{{i.id}}/{{i.price}}">Add to cart</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    {%else%}
+    <table border="1" style="border-collapse:collapse; width:100%">
+        <tr>
+            <th>Product Name</th>
+            <th>Image</th>
+            <th>Details</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Seller</th>
+            <th>Add to cart</th>
+        </tr>
+        {%for i in p%}
+        <tr>
+            <td>{{i.pname}}</td>
+            <td><img src="/static/media/{{i.image}}" alt="" height="150px"></td>
+            <td>{{i.details}}</td>
+            <td>{{i.price}}</td>
+            <td>{{i.category_id.category_name}}</td>
+            <td>{{i.seller_id.shop_name}}</td>
+            <td><a href="addtocart/{{i.id}}/{{i.price}}">Add to cart</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    {%endif%}
+</center>
+{% include 'footer.html' %}

@@ -1,0 +1,29 @@
+{% include 'user/publicheader-user.html'%}
+
+<center>
+  <section class="categories overflow-hidden">
+    <div class="container">
+      <div class="open-up" data-aos="zoom-out">
+        <div class="row">
+            {% for i in sp%}
+          <div class="col-md-4">
+            <div class="cat-item image-zoom-effect">
+              <div class="image-holder">
+                <a href="">
+                  <img src="/static/media/{{i.image}}" alt="categories" class="product-image img-fluid">
+                </a>
+              </div>
+              <div><p>Product Name: {{i.pname}}</p></div>
+              <div> <p>Price: {{i.price}}</p></div>
+                <p>Category: {{i.category_id.category_name}}</p>
+                <a href="addtocart/{{i.id}}/{{i.price}}">Add to cart</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+</center>
+{%include 'footer.html'%}

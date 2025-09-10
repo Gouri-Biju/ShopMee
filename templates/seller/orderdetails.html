@@ -1,0 +1,24 @@
+{% include 'seller/publicheader-seller.html' %}
+      <h1 class="card-title text-center">Order Details</h1>  
+    <table class="table" style="width:100%">
+    <tr>
+        <th>Product Name</th>
+        <th>Image</th>
+        <th>Quantity</th>
+        <th>Status</th>
+    </tr>
+    {%for i in od%}
+    <tr>
+        <td>{{i.product_id.pname}}</td>
+        <td><img src="/static/media/{{i.product_id.image}}" alt="" height="200px"></td>
+        <td>{{i.quantity}}</td>
+       {%if i.ordermaster_id.status == 'Payment done'%}
+       <td><a href="acceptorder/{{i.ordermaster_id.id}}">Accept</a></td>
+        <td><a href="rejectorder/{{i.ordermaster_id.id}}">reject</a></td>
+       {%else%}
+               <td>{{i.ordermaster_id.status}}</td>
+       {%endif%}
+    </tr>
+    {%endfor%}
+</table>
+{% include 'footer.html'%}

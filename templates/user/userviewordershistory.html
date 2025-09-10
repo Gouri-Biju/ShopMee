@@ -1,0 +1,23 @@
+{% include 'user/publicheader-user.html' %}
+<h1 class="card-title text-center">My Orders</h1>    
+<form method="POST">
+<table border="1" style="border-collapse:collapse; width:100%">
+    <br><br>
+    <tr>
+        <th>Product Name</th>
+        <th>Image</th>
+        <th>Amount</th>
+        <th>Status</th>
+    </tr>
+        {%for i in od%}
+        <tr>
+    <td>{{i.product_id.pname}}</td>
+    <td><img src="/static/media/{{i.product_id.image}}" alt="" height="200px"></td>
+    <td>{{i.amount}}</td>
+    <td>{{i.ordermaster_id.status}}</td>
+    </tr>
+    {%endfor%}
+</table>
+<br><br><br>
+
+{% include 'footer.html' %}

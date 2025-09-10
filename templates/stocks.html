@@ -1,0 +1,19 @@
+{% include 'publicheader-admin.html' %}
+<center>
+    <h1>Stocks</h1>
+    <table class="table" style="width:70%">
+        <tr>
+            <th>Product ID</th>
+            <th>Quantity</th>
+            <th>Last Updated</th>
+        </tr>
+        {%for i in s%}
+        <tr>
+            <td>{{i.product_id_id}}</td>
+            <td>{{i.quantity}}</td>
+            <td>{{i.date_time}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+</center>
+{% include 'footer.html' %}

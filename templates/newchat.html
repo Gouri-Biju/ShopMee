@@ -1,0 +1,57 @@
+{% include 'seller/publicheader-seller.html' %}
+
+<center>
+<br>
+<form method="post">
+    {% csrf_token %}
+    
+    <!-- Dropdown to select receiver (required) -->
+    <label for="rec">Send to:</label>
+    <select name="rec" class="form-control" style="width: 300px; margin-bottom: 10px;" required>
+        {% for store in s %}
+            <option value="{{ store.id }}">{{ store.name }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- Chat box -->
+    <div style="height: 300px; width: 700px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px;">
+        <table>
+            {% for row in data.msg %}
+                {% if row.sender_id == session.lid %}
+                    <!-- Sent message -->
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input class="btn btn-primary" type="text" value="{{ row.message }}" readonly>
+                        </td>
+                    </tr>
+                {% else %}
+                    <!-- Received message -->
+                    <tr>
+                        <td>
+                            <input class="btn btn-info" type="text" value="{{ row.message }}" readonly>
+                        </td>
+                        <td></td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+            <tr><td><br></td></tr>
+        </table>
+    </div>
+
+    <!-- Message input -->
+    <table>
+        <tr>
+            <td>
+                <input type="text" style="border-color: blue" class="form-control" name="msg" required>
+            </td>
+            <td align="center">
+                <input type="submit" name="submit" class="btn btn-success" value="Send Message">
+            </td>
+        </tr>
+        <tr><td><br></td></tr>
+    </table>
+</form>
+</center>
+
+{% include 'footer.html' %}

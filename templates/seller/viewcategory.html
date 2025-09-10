@@ -1,0 +1,160 @@
+{% include 'seller/publicheader-seller.html' %}
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-body">
+        {% if up %}
+<h1 class="card-title text-center">Edit Product</h1>  
+
+<form id="productForm" method="POST" enctype="multipart/form-data" onsubmit="return validateProductForm()">
+    <table class="table" style="width:100%">
+        <tr>
+            <td><label for="pname">Product Name</label></td>
+            <td><input required class="form-control" type="text" name="pname" id="pname" value="{{up.pname}}"></td>
+        </tr>
+        <tr>
+            <td><label for="details">Details</label></td>
+            <td><input required class="form-control" type="text" name="details" id="details" value="{{up.details}}"></td>
+        </tr>
+        <tr>
+            <td><label for="price">Price</label></td>
+            <td><input required class="form-control" type="text" name="price" id="price" value="{{up.price}}"></td>
+        </tr>
+        <tr>
+            <td><label for="image">Image</label></td>
+            <td><input class="form-control" type="file" name="image" id="image"></td> <!-- image optional on edit? -->
+        </tr>
+        <tr>
+            <td><label for="category">Category</label></td>
+            <td>
+                <select name="categoryid" id="category" class="form-control">
+                    {% for i in c %}
+                    <option value="{{i.id}}" {% if i.id == up.categoryid %}selected{% endif %}>{{i.category_name}}</option>
+                    {% endfor %}
+                </select>
+            </td>
+        </tr>
+        <tr><td><br></td></tr>
+        <tr>
+            <td colspan="2"><center><input type="submit" name="submit" value="EDIT"></center></td>
+        </tr>
+    </table>
+</form>
+
+{% else %}
+<h1 class="card-title text-center">Add new Product</h1>  
+<form id="productForm" method="POST" enctype="multipart/form-data" onsubmit="return validateProductForm()">
+    <table class="table" style="width:100%">
+        <tr>
+            <td><label for="pname">Product Name</label></td>
+            <td><input required class="form-control" type="text" name="pname" id="pname"></td>
+        </tr>
+        <tr>
+            <td><label for="details">Details</label></td>
+            <td><input required class="form-control" type="text" name="details" id="details"></td>
+        </tr>
+        <tr>
+            <td><label for="price">Price</label></td>
+            <td><input required class="form-control" type="number" name="price" id="price" step="0.01" min="0"></td>
+        </tr>
+        <tr>
+            <td><label for="image">Image</label></td>
+            <td><input required class="form-control" type="file" name="image" id="image"></td>
+        </tr>
+        <tr>
+            <td><label for="category">Category</label></td>
+            <td>
+                <select name="categoryid" class="form-control" id="category">
+                    <option value="">Select a category</option>
+                    {% for i in c %}
+                    <option value="{{i.id}}">{{i.category_name}}</option>
+                    {% endfor %}
+                </select>
+            </td>
+        </tr>
+        <tr><td><br></td></tr>
+        <tr>
+            <td colspan="2"><center><input type="submit" name="submit" value="ADD"></center></td>
+        </tr>
+    </table>
+</form>
+{% endif %}
+
+<script>
+function validateProductForm() {
+    const pname = document.getElementById('pname').value.trim();
+    const details = document.getElementById('details').value.trim();
+    const price = document.getElementById('price').value.trim();
+    const imageInput = document.getElementById('image');
+    const category = document.getElementById('category').value;
+
+    // Product Name validation
+    if (pname.length < 2) {
+        alert('Product name must be at least 2 characters long.');
+        return false;
+    }
+
+    // Details validation
+    if (details.length < 5) {
+        alert('Details must be at least 5 characters long.');
+        return false;
+    }
+
+    // Price validation - positive number
+    if (price === '' || isNaN(price) || Number(price) <= 0) {
+        alert('Please enter a valid positive price.');
+        return false;
+    }
+
+    // Image validation
+    // On 'edit', image might not be required, so only validate if file selected
+    if (imageInput.files.length === 0) {
+        {% if not up %}
+        alert('Please upload an image.');
+        return false;
+        {% endif %}
+    } else {
+        const allowedExtensions = /(\.jpg|\.jpeg|\.png|\.gif)$/i;
+        const fileName = imageInput.value;
+        if (!allowedExtensions.exec(fileName)) {
+            alert('Please upload file having extensions .jpeg/.jpg/.png/.gif only.');
+            imageInput.value = '';
+            return false;
+        }
+    }
+
+    // Category validation
+   
+    // All validations passed
+
+}
+</script>
+
+       </div>
+  </div>
+</div>
+      <h1 class="card-title text-center">Manage Products</h1>  
+<img src="/static/ media/" alt="">
+<table border="1" style="border-collapse: collapse; width:100%">
+    <tr>
+        <th>Product Name</th>
+        <th>Details</th>
+        <th>Price</th>
+        <th>Category</th>
+        <th>Image</th>
+        <th>Stock</th>
+
+    </tr>
+    {%for i in p%}
+    <tr>
+        <td>{{i.pname}}</td>
+        <td>{{i.details}}</td>
+        <td>{{i.price}}</td>
+        <td>{{i.category_id.category_name}}</td>
+        <td><img src="/static/media/{{i.image}}" alt="" height="200px" width="auto"></td>
+        <td><a href="productedit/{{i.id}}">Edit</a></td>
+        <td><a href="viewstocksadd/{{i.id}}">Add stock details</a></td>
+        <td><a href="productdelete/{{i.id}}">Delete</a></td>
+    </tr>
+    {%endfor%}
+</table>
+{% include 'footer.html' %}

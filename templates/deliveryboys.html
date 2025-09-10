@@ -1,0 +1,188 @@
+{% include 'publicheader-admin.html' %}
+
+{% if ed %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-body">
+            <h1 class="card-title text-center">Add New Delivery Boy</h1>
+            <form name="deliveryForm" method="POST" onsubmit="return validateDeliveryForm()">
+                <table class="table" style="width: 100%;">
+                    <tr>
+                        <td><label for="fname">First Name</label></td>
+                        <td><input class="form-control" type="text" name="fname" id="fname" value="{{ed.fname}}"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="lname">Last Name</label></td>
+                        <td><input class="form-control" type="text" name="lname" id="lname" value="{{ed.lname}}"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="hname">House Name</label></td>
+                        <td><input class="form-control" type="text" name="hname" id="hname" value="{{ed.hname}}"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="pincode">Pincode</label></td>
+                        <td><input class="form-control" type="text" name="pincode" id="pincode" value="{{ed.pincode}}"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="phone">Phone Number</label></td>
+                        <td><input class="form-control" type="text" name="phone" id="phone" value="{{ed.phone}}"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="place">Place</label></td>
+                        <td><input class="form-control" type="text" name="place" id="place" value="{{ed.place}}"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="email">Email</label></td>
+                        <td><input class="form-control" type="text" name="email" id="email" value="{{ed.email}}"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="uname">Username</label></td>
+                        <td><input class="form-control" type="text" name="uname" id="uname" value="{{ed.login_id.uname}}"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="pwd">Password</label></td>
+                        <td><input class="form-control" type="text" name="pwd" id="pwd" value="{{ed.login_id.pwd}}"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            <br>
+                            <input class="btn btn-primary" type="submit" name="submit" value="Submit">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-body">
+            <h1 class="card-title text-center">Add New Delivery Boy</h1>
+            <form name="deliveryForm" method="POST" onsubmit="return validateDeliveryForm()">
+                <table class="table" style="width: 100%;">
+                    <tr>
+                        <td><label for="fname">First Name</label></td>
+                        <td><input class="form-control" type="text" name="fname" id="fname"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="lname">Last Name</label></td>
+                        <td><input class="form-control" type="text" name="lname" id="lname"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="hname">House Name</label></td>
+                        <td><input class="form-control" type="text" name="hname" id="hname"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="pincode">Pincode</label></td>
+                        <td><input class="form-control" type="text" name="pincode" id="pincode"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="phone">Phone Number</label></td>
+                        <td><input class="form-control" type="text" name="phone" id="phone"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="place">Place</label></td>
+                        <td><input class="form-control" type="text" name="place" id="place"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="email">Email</label></td>
+                        <td><input class="form-control" type="text" name="email" id="email"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="uname">Username</label></td>
+                        <td><input class="form-control" type="text" name="uname" id="uname"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="pwd">Password</label></td>
+                        <td><input class="form-control" type="text" name="pwd" id="pwd"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            <br>
+                            <input class="btn btn-primary" type="submit" name="submit" value="Submit">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- ✅ JavaScript Form Validation -->
+<script>
+function validateDeliveryForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const pincode = document.getElementById('pincode').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('pwd').value;
+
+    const nameRegex = /^[A-Za-z]+$/;
+    const pinRegex = /^\d{6}$/;
+    const phoneRegex = /^\d{10}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!nameRegex.test(fname)) {
+        alert("First name must contain only letters.");
+        return false;
+    }
+
+    if (!nameRegex.test(lname)) {
+        alert("Last name must contain only letters.");
+        return false;
+    }
+
+    if (!pinRegex.test(pincode)) {
+        alert("Pincode must be exactly 6 digits.");
+        return false;
+    }
+
+    if (!phoneRegex.test(phone)) {
+        alert("Phone number must be exactly 10 digits.");
+        return false;
+    }
+
+    if (!emailRegex.test(email)) {
+        alert("Invalid email format.");
+        return false;
+    }
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters.");
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+    <br><br>
+    <table class="table" style="width:100%">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>House Name</th>
+            <th>Pincode</th>
+            <th>Phone Number</th>
+            <th>Place</th>
+            <th>Email</th>
+        </tr>
+        {%for i in d%}
+        <tr>
+            <td>{{i.fname}}</td>
+            <td>{{i.lname}}</td>
+            <td>{{i.hname}}</td>
+            <td>{{i.pincode}}</td>
+            <td>{{i.phone}}</td>
+            <td>{{i.place}}</td>
+            <td>{{i.email}}</td>
+            <td><a href="editdeliveryboy/{{i.id}}">Edit</a></td>
+            <td><a href="removedeliveryboy/{{i.id}}">Remove</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+</center>
+{% include 'footer.html' %}

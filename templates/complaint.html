@@ -1,0 +1,32 @@
+{% include 'publicheader-admin.html' %}
+
+<center>
+    <h1>Complaints</h1>
+    <table class="table" style="width:100%">
+        <tr>
+            <th>User Name</th>
+            <th>Complaint</th>
+            <th>Timestamp</th>
+            <th>Reply</th>
+        </tr>
+        {%for i in c%}
+        <tr>
+            <td>{{i.user_id.fname}}{{i.user_id.lname}}</td>
+            <td>{{i.complaint}}</td>
+            <td>{{i.date_time}}</td>
+            {% if i.reply == "" %}
+            <td><span class="badge bg-danger">Not Replied</span></td>
+            <td><form method="POST">
+                <tr><td><input required type="hidden" name="id" value="{{i.id}}"></td></tr>
+                <tr><td><input required class="form-control" type="text" name="reply" id="" placeholder="Enter your reply here" value="{{i.reply}}"></td></tr>
+                <tr><td><input required class="btn btn-secondary" type="submit" name="submit" value="Send"></td></tr>
+            </form></td>
+            {% else %}
+            <td>{{i.reply}}</td>
+            {% endif %}
+            
+        </tr>
+        {%endfor%}
+    </table>
+</center>
+{% include 'footer.html' %}

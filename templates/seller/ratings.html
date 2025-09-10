@@ -1,0 +1,20 @@
+{% include 'seller/publicheader-seller.html' %}
+      <h1 class="card-title text-center">Ratings</h1>  
+      <br>
+    <table class="table" style="width:100%">
+    <th>Product Name</th>
+    <th>User Name</th>
+    <th>Ratings</th>
+    <th>Review</th>
+    <th>Date</th>
+    {%for i in r%}
+    <tr>
+        <td>{{i.product_id.pname}}</td>
+        <td>{{i.user_id.uname}}</td>
+        <td>{{i.ratings}}</td>
+        <td>{{i.review}}</td>
+        <td>{{i.date_time}}</td>
+    </tr>
+    {%endfor%}
+</table>
+{% include 'footer.html' %}

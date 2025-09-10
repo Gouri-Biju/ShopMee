@@ -1,0 +1,139 @@
+<!-- {% include 'publicheader.html' %}
+{% if se %}
+      <h1 class="card-title text-center">Edit Stock Details</h1>  
+<form method="POST">
+<table class="table" style="width:100%">
+    <tr>
+        <td>Choose the product</td>
+        <td><select name="productid" id="">
+            <option value="{{se.product_id.id}}">{{se.product_id.pname}}</option>
+        </select></td>
+    </tr>
+    <tr>
+        <td><label for="stocks">Stock available</label></td>
+        <td><input required class="form-control" type="text" name="stocks" id="" value="{{se.quantity}}"></td>
+    </tr>
+    <tr><td><br></td></tr>
+    <tr><td colspan="2">
+                    <center><input required type="submit" name="submit" value="Edit" class="btn btn-primary"></center>
+    </td></tr>
+</table>
+</form>
+{%else%}
+      <h1 class="card-title text-center">Add New Stock Details</h1>  
+<form method="POST">
+<table class="table" style="width:100%">
+    <tr>
+        <td>Choose the product</td>
+        <td><select name="productid" id="">
+            {%for i in p%}
+            <option value="{{i.id}}">{{i.pname}}</option>
+            {%endfor%}
+        </select></td>
+    </tr>
+    <tr>
+        <td><label for="stocks">Stock available</label></td>
+        <td><input required class="form-control" type="text" name="stocks" id=""></td>
+    </tr>
+    <tr><td><br></td></tr>
+    <tr><td colspan="2">
+                    <center><input required type="submit" name="submit" value="Edit" class="btn btn-primary"></center>
+    </td></tr>
+</table>
+</form>
+{%endif%}
+
+      <h1 class="card-title text-center">Stock Details</h1>  
+<table>
+    <tr>
+        <th>Product Name</th>
+        <th>Stock available</th>
+        <th>Last updated</th>
+    </tr>
+    {%for i in s%}
+    <tr>
+        <td>{{i.product_id.pname}}</td>
+        <td>{{i.quantity}}</td>
+        <td>{{i.date_time}}</td>
+        <td><a href="stockedit/{{i.id}}">Edit</a></td>
+    </tr>
+    {%endfor%}
+</table>
+{% include 'footer.html' %} -->
+
+{% include 'seller/publicheader-seller.html' %}
+
+<div class="container mt-4">
+
+    {% if se %}
+      <h1 class="card-title text-center"> Edit Stock Details</h1>  
+    <form method="POST" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Choose the Product</label>
+            <select name="productid" class="form-select">
+                <option value="{{se.product_id.id}}">{{se.product_id.pname}}</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="stocks" class="form-label">Stock Available</label>
+            <input required type="text" name="stocks" class="form-control" value="{{se.quantity}}">
+        </div>
+        <div class="text-center">
+            <button type="submit" name="submit" class="btn btn-primary">Edit</button>
+        </div>
+    </form>
+{%if ps%}
+<h1 class="card-title text-center">Add Stock Details</h1>  
+      <br>
+    <form method="POST" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Product</label>
+            <h3>{{ps.pname}}</h3>
+        </div>
+        <div class="mb-3">
+            <label for="stocks" class="form-label">Stock Available</label>
+            <input required type="text" name="stocks" class="form-control">
+        </div>
+        <div class="text-center">
+            <button type="submit" name="submit" class="btn btn-success">Add</button>
+        </div>
+    </form>
+{%endif%}
+
+    {% endif %}
+<br><br>
+      <h1 class="card-title text-center">Stock Details</h1>  
+<br>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>Product Name</th>
+                    <th>Stock Available</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in s %}
+                <tr>
+                    <td>{{i.product_id.pname}}</td>
+                    <td>{{i.quantity}}</td>
+                    <td>{{i.date_time}}</td>
+                    <td>
+                        <a href="stockedit/{{i.id}}" class="btn btn-sm btn-outline-primary">Edit</a>
+                    </td>
+                    <td><a href="stockdelete/{{i.id}}" class="btn btn-sm btn-outline-primary">Delete</a></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No stock records available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% include 'footer.html' %}

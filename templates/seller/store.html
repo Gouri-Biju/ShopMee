@@ -1,0 +1,151 @@
+{% include 'seller/publicheader-seller.html' %}
+<center>
+{% if ps %}
+<h1 class="card-title text-center">Add New Store</h1>  
+<form id="storeForm" method="POST" onsubmit="return validateForm()">
+    <table class="table" style="width:80%">
+        <tr>
+            <td><label for="name">Name</label></td>
+            <td><input required class="form-control" type="text" name="name" id="name" value="{{ps.name}}"></td>
+        </tr>
+        <tr>
+            <td><label for="place">Place</label></td>
+            <td><input required class="form-control" type="text" name="place" id="place" value="{{ps.place}}"></td>
+        </tr>
+        <tr>
+            <td><label for="phone">Phone</label></td>
+            <td><input required class="form-control" type="text" name="phone" id="phone" value="{{ps.phone}}"></td>
+        </tr>
+        <tr>
+            <td><label for="email">Email</label></td>
+            <td><input required class="form-control" type="text" name="email" id="email" value="{{ps.email}}"></td>
+        </tr>
+        <tr>
+            <td><label for="uname">Username</label></td>
+            <td><input required class="form-control" type="text" name="uname" id="uname" value="{{ps.login_id.uname}}"></td>
+        </tr>
+        <tr>
+            <td><label for="pwd">Password</label></td>
+            <td><input required class="form-control" type="text" name="pwd" id="pwd" value="{{ps.login_id.pwd}}"></td>
+        </tr>
+        <tr><td><br></td></tr>
+        <tr>
+            <td colspan="2"><center>
+                <input type="submit" name="submit" value="EDIT" class="btn btn-primary"></center>
+            </td>
+        </tr>
+    </table>
+</form>
+{% else %}
+<h1 class="card-title text-center">Add New Store</h1>  
+<form id="storeForm" method="POST" onsubmit="return validateForm()">
+    <table class="table" style="width:80%">
+        <tr>
+            <td><label for="name">Name</label></td>
+            <td><input required class="form-control" type="text" name="name" id="name"></td>
+        </tr>
+        <tr>
+            <td><label for="place">Place</label></td>
+            <td><input required class="form-control" type="text" name="place" id="place"></td>
+        </tr>
+        <tr>
+            <td><label for="phone">Phone</label></td>
+            <td><input required class="form-control" type="text" name="phone" id="phone"></td>
+        </tr>
+        <tr>
+            <td><label for="email">Email</label></td>
+            <td><input required class="form-control" type="text" name="email" id="email"></td>
+        </tr>
+        <tr>
+            <td><label for="uname">Username</label></td>
+            <td><input required class="form-control" type="text" name="uname" id="uname"></td>
+        </tr>
+        <tr>
+            <td><label for="pwd">Password</label></td>
+            <td><input required class="form-control" type="text" name="pwd" id="pwd"></td>
+        </tr>
+        <tr><td><br></td></tr>
+        <tr>
+            <td colspan="2"><center>
+                <input type="submit" name="submit" value="ADD" class="btn btn-primary"></center>
+            </td>
+        </tr>
+    </table>
+</form>
+{% endif %}
+
+<script>
+function validateForm() {
+    // Get form values
+    const name = document.getElementById('name').value.trim();
+    const place = document.getElementById('place').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const uname = document.getElementById('uname').value.trim();
+    const pwd = document.getElementById('pwd').value.trim();
+
+    // Name and Place validation
+    if(name.length < 2) {
+        alert('Name must be at least 2 characters.');
+        return false;
+    }
+    if(place.length < 2) {
+        alert('Place must be at least 2 characters.');
+        return false;
+    }
+
+    // Phone validation - digits only, length 7-15
+    const phoneRegex = /^[0-9]{7,15}$/;
+    if(!phoneRegex.test(phone)) {
+        alert('Phone number must be digits only and between 7 to 15 digits.');
+        return false;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailRegex.test(email)) {
+        alert('Please enter a valid email address.');
+        return false;
+    }
+
+    // Username validation min 3 chars
+    if(uname.length < 3) {
+        alert('Username must be at least 3 characters.');
+        return false;
+    }
+
+    // Password validation min 6 chars
+    if(pwd.length < 6) {
+        alert('Password must be at least 6 characters.');
+        return false;
+    }
+
+    // All validations passed
+    return true;
+}
+</script>
+
+<br>
+          <h1 class="card-title text-center">Store Details</h1>  
+<br>
+<table border="1" style="border-collapse:collapse; width:100%">
+        <tr>
+        <th>Name</th>
+        <th>Place</th>
+        <th>Phone</th>
+        <th>Email</th>
+        </tr>
+        {%for i in s%}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.place}}</td>
+            <td>{{i.phone}}</td>
+            <td>{{i.email}}</td>
+            <td><a href="storeedit/{{i.id}}">Edit</a></td>
+            <td><a href="storedelete/{{i.id}}">Delete</a></td>
+            <td><a href="chat/{{i.login_id_id}}">Chat</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    </center>
+{% include 'footer.html' %}
